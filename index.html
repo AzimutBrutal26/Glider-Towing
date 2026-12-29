@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carnet de vol remorqueur</title>
+<meta name="claude:search" content="Carnet de vol avion pour téléphone, en français. On y chronomètre une journée de remorquage planeur étape par étape avec un grand bouton vert pâle, on importe ses vols en photographiant son carnet papier, et on consulte heures et atterrissages. Pilot logbook, glider tow log, flight log app.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13222c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e171d);--ink:light-dark(#13222c,#eef4f7);--soft:light-dark(#51626d,#a3b4be);--line:light-dark(#d5dee3,#2a3a44);--fill:light-dark(#eef3f5,#1a2831);--sky:light-dark(#cfd3d6,#24292d);--sky2:light-dark(#e9ebec,#363d42);--sun:light-dark(#adc2a9,#93ab90);--sunlo:light-dark(#84a080,#6a8267);--onsun:#13222c;--alert:#ff6a2b;--warn:light-dark(#a33208,#ffb08d);--cond:"Barlow Semi Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+h1,h2,h3{font-family:var(--cond);line-height:1.1;margin:0}h1{font-size:32px}h2{font-size:22px;margin:28px 0 10px}p{margin:6px 0}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid light-dark(#0b6ea3,#7fd0ff);outline-offset:2px}
+.b{min-height:46px;border:1.5px solid var(--ink);background:transparent;border-radius:10px;padding:8px 16px;font-weight:600}
+.b.p{background:var(--ink);color:var(--bg)}.b.s{background:var(--sun);border-color:var(--sun);color:var(--onsun)}
+.b:disabled{opacity:.45}.t{border:0;background:none;min-height:44px;padding:6px 10px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+input,select,textarea{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:16px}
+input[type=checkbox]{width:26px;height:26px;min-height:0;accent-color:var(--sunlo);flex:none}
+label{display:block;font-size:14px;font-weight:600;color:var(--soft)}label input,label select,label textarea{display:block;margin-top:4px;color:var(--ink);font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.soft{color:var(--soft)}.sm{font-size:14px}.warn{color:var(--warn);font-weight:600}
+main{overflow-y:auto;overscroll-behavior:contain}.w{max-width:760px;margin:auto;padding:18px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sky{background:linear-gradient(var(--sky),var(--sky2));position:relative;overflow:hidden}
+.sky .w{padding-bottom:0;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.sky h1{font-size:28px;line-height:40px}.sky .clk{font:700 40px/1 var(--cond);text-align:right}.sky .el{grid-column:1/-1;font-weight:500}
+.sky svg{display:block;width:100%;max-width:760px;height:auto;margin:auto}
+.mv{transition:transform 1.1s cubic-bezier(.4,0,.2,1),opacity .4s}
+.go{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:18px 18px;width:100%;min-height:148px;border:0;border-radius:26px;padding:20px 22px 18px;text-align:left;color:var(--onsun);background:linear-gradient(165deg,light-dark(#c3d3bf,#a5bba1),var(--sun) 45%,light-dark(#9bb396,#7f987b));box-shadow:inset 0 1px 0 #ffffff80,inset 0 0 0 1px #13222c1f,0 1px 2px #13222c40,0 10px 22px -8px light-dark(#5f7a5a99,#000c);font:700 36px/1.05 var(--cond);transition:transform .12s,box-shadow .12s}
+.go:active{transform:scale(.98);box-shadow:inset 0 2px 8px #13222c40,inset 0 0 0 1px #13222c1f}
+.go .ic{width:72px;height:72px;border-radius:50%;background:#13222c;color:light-dark(#d5e2d1,#c3d3bf);display:grid;place-items:center;box-shadow:0 0 0 5px #ffffff40}.go .ic svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.go small{display:block;font:500 15px/1.3 Barlow,sans-serif;margin-top:5px}
+.go .sg{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.go .sg i{height:5px;border-radius:3px;background:#13222c2b}.go .sg .f{background:#13222c80}.go .sg .n{background:#13222c}
+.alt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:18px}.alt .b{min-height:56px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.c{min-height:46px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 14px;font:700 18px/1.1 var(--cond);text-align:left}.c small{display:block;font:500 13px/1.1 Barlow,sans-serif;color:var(--soft)}.c.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.c.on small{color:inherit}
+.kp{display:flex;flex-wrap:wrap;gap:12px 24px;margin:14px 0}.kp div{font-size:14px;color:var(--soft)}.kp b{display:block;font:700 28px/1.05 var(--cond);color:var(--ink)}
+.li{display:flex;gap:12px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:10px 0;min-height:52px}.li .h{font:700 20px/1.1 var(--cond);flex:none}.li .x{flex:1}.li .x b{font-weight:600}.li .x span{display:block;font-size:14px;color:var(--soft)}
+.ev .h{width:84px}
+.scroll{overflow-x:auto;margin:0 -16px;padding-right:16px}.scroll table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}.scroll th{font-size:13px;line-height:1.2;font-weight:600;color:var(--soft);text-align:left;vertical-align:bottom;white-space:normal;min-width:74px;padding:8px 10px 8px 0;border-bottom:1.5px solid var(--ink)}.scroll td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}.scroll td small{font-size:13px;color:var(--soft)}.scroll tfoot td{font-weight:700;border-bottom:0}.scroll .name{position:sticky;left:0;background:var(--bg);font:700 18px/1.2 var(--cond);padding-left:16px;min-width:112px}.scroll th.name{font:600 13px/1.2 Barlow,sans-serif}.cv{margin-top:18px}.cv table{border-bottom:1.5px solid var(--ink)}.cv th{min-width:0;padding:6px 9px;border:1px solid var(--line);vertical-align:middle}.cv td{padding:0 9px;height:46px;border:1px solid var(--line);vertical-align:middle}.cv tbody tr{cursor:pointer}.cv tbody tr:active{background:var(--fill)}.cv .name{padding:0 0 0 16px;min-width:88px;border-left:0}.cv.big .name{position:static}.cv td button{border:0;background:none;padding:0;min-height:44px;font:700 17px var(--cond)}.cv .ob{white-space:normal;min-width:220px;line-height:1.25;font-size:14px}.cv tfoot td{border:0;border-top:1.5px solid var(--ink)}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:4px 0 14px}legend{font:700 18px/1.2 var(--cond);padding:0 8px 0 0}.ck{display:flex;align-items:center;gap:10px;min-height:46px;color:var(--ink)}.ck input{margin:0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:24px 0 6px}.hd h2{margin:0}.hd .b{font-size:15px;min-height:44px}.vo .d{width:38px;font:700 26px/1 var(--cond);text-align:center;flex:none}
+nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--bg);padding:0 max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left))}
+nav button{border:0;background:none;min-height:60px;font-size:13px;font-weight:600;color:var(--soft);display:grid;justify-items:center;align-content:center;gap:3px;padding:4px 0}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}nav [aria-current=page]{color:var(--ink);box-shadow:inset 0 4px var(--sunlo)}
+dialog{border:0;padding:0;width:min(640px,100%);max-width:100%;max-height:94dvh;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}dialog form{padding:20px 16px 0}dialog h2{margin:0 0 14px}
+.act{position:sticky;bottom:0;background:var(--bg);display:flex;gap:10px;padding:12px 0 16px;margin-top:14px;border-top:1px solid var(--line)}.act .p,.act .s{flex:1}
+.dt{border-color:var(--alert)!important;border-width:2.5px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 16px;display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:8px}#toast[hidden]{display:none}
+.ph{height:240px;overflow:auto;border-radius:12px;background:var(--fill);margin:12px 0}.ph img{width:220%;display:block}
+details{border-top:1px solid var(--line);padding:6px 0}summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}summary::after{content:"+";margin-left:auto;font-size:24px}details[open] summary::after{content:"–"}
+progress{width:100%;accent-color:var(--sunlo)}
+</style>
+<main id="main"><div class="w"><h1>Carnet de vol</h1><p class="soft">Ouverture…</p></div></main>
+<nav id="nav" aria-label="Sections">
+<button data-a="tab" data-v="tow"><svg viewBox="0 0 24 28" style="width:27px;height:31px;margin:0 0 -5px"><g fill="currentColor" stroke="none"><path d="M11.300 1.200h1.400l.4 3.300 5.900.6v2l-5.900.5-.4 3.700 2.300.5v1.200H9v-1.200l2.300-.5-.4-3.700L5 7.100v-2l5.900-.6z"/><path transform="translate(0 4)" d="M11.400 16.200h1.200l.3 1.600 10.100.5v.9l-10.100.5-.4 2.600 1.900.3v.8H9.600v-.8l1.900-.3-.4-2.600L1 19.200v-.9l10.100-.5z"/></g><path d="M12 13v8" stroke-width="1"/></svg>Remorquage</button>
+<button data-a="tab" data-v="vols"><svg viewBox="0 0 24 24"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM8 9h8M8 13h8"/></svg>Carnet</button>
+<button data-a="tab" data-v="reg"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Réglages</button>
+</nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="fcam" accept="image/*" capture="environment" hidden>
+<input type="file" id="fgal" accept="image/*" multiple hidden>
+<input type="file" id="fjson" accept=".json,application/json" hidden>
+<script>
+'use strict';
+{
+const $=i=>document.getElementById(i),main=$('main'),dlg=$('dlg');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const p2=n=>String(n).padStart(2,'0');
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+
+/* ---------- données ---------- */
+// items : vols (k:'vol'), journées de remorquage (k:'tow'), réglages (id 'cfg'). u = date de modification.
+let items=ls.get('cdv-items',{}),pend=new Set(ls.get('cdv-pend',[]));
+let col=null,ready=false,busy=false,cloud=window.claude?'wait':'off';
+const CFG0={planeurs:[],avions:[],terrain:'',heure:'loc',temps:'bloc',ant:{}};
+const cfg=()=>{const c={...CFG0,...items.cfg};c.terrains??=c.terrain?[{i:c.terrain,t:''}]:[];return c};
+// p.s : terrain auquel l'appareil est lié ; vide = tous les terrains
+const at=(p,te)=>!p.s||!te||p.s===te||!cfg().terrains.some(x=>x.i===te);
+const trOpt=(v,none)=>`<option value="">${none}</option>`+cfg().terrains.map(x=>`<option value="${esc(x.i)}"${x.i===v?' selected':''}>${esc(x.i)}</option>`).join('');
+const trList=()=>`<datalist id="dtr">${cfg().terrains.map(x=>`<option value="${esc(x.i)}">${esc(x.t)}`).join('')}</datalist>`;
+const all=k=>Object.values(items).filter(x=>x.k===k&&!x.del);
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let lsWarned=false;
+function persist(){if(!ls.set('cdv-items',items)&&!col&&!lsWarned){lsWarned=true;toast('Attention : ce navigateur ne garde pas les données. Exportez une sauvegarde.')}ls.set('cdv-pend',[...pend])}
+function put(o){o={...o,u:Math.max(Date.now(),(items[o.id]?.u||0)+1)};items[o.id]=o;pend.add(o.id);persist();flush();return o}
+const setCfg=x=>put({...cfg(),id:'cfg',k:'cfg',...x});
+async function flush(){
+  if(!col||!ready||busy)return;busy=true;
+  while(pend.size){const id=[...pend][0],o=items[id];if(!o){pend.delete(id);continue}
+    try{await col.doc(id).set(JSON.parse(JSON.stringify(o)));if(items[id].u===o.u)pend.delete(id);cloud='ok'}
+    catch(e){cloud=e?.code==='quota_exceeded'?'full':'late';break}}
+  busy=false;ls.set('cdv-pend',[...pend]);syncTxt();
+}
+function merge(list){let n=0;for(const d of list){if(!d||typeof d!=='object'||!d.id||!d.k)continue;const m=items[d.id];if(!m||(d.u||0)>(m.u||0)){items[d.id]=JSON.parse(JSON.stringify(d));pend.delete(d.id);n++}}return n}
+async function connect(){
+  if(!window.claude?.use)return;
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+  const id=db&&user?await user.id():null;
+  if(!id){cloud='off';syncTxt();return}
+  col=db.collection('data/users/'+id);
+  const to=setTimeout(()=>{cloud='late';syncTxt()},10000);
+  col.onSnapshot(s=>{
+    const n=merge(s.docs.map(d=>d.data()));
+    if(!s.metadata.fromCache){clearTimeout(to);
+      if(!ready){ready=true;const srv=new Set(s.docs.map(d=>d.id));for(const i in items)if(!srv.has(i))pend.add(i)}
+      cloud='ok';flush()}
+    if(n){persist();render(true)}syncTxt();
+  },()=>{clearTimeout(to);cloud='late';col=null;syncTxt()});
+}
+function syncTxt(){const e=$('sync');if(e)e.textContent=({wait:'Connexion à votre compte…',ok:pend.size?`${pend.size} élément(s) en cours d'envoi…`:'Enregistré sur ce téléphone et dans votre compte Claude.',late:'Enregistré sur ce téléphone. Envoi vers votre compte dès que le réseau revient.',full:"Espace en ligne plein : les données restent sur ce téléphone.",off:'Enregistré uniquement sur ce téléphone : pensez aux sauvegardes.'})[cloud]}
+addEventListener('online',flush);setInterval(()=>{if(pend.size)flush()},30000);
+
+/* ---------- heures ---------- */
+const utc=()=>cfg().heure==='utc';
+const parts=t=>{const d=new Date(t);return utc()?[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes(),d.getUTCSeconds()]:[d.getFullYear(),d.getMonth()+1,d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds()]};
+const hms=t=>parts(t).slice(3).map(p2).join(':'),hm=t=>hms(t).slice(0,5),ymd=t=>{const p=parts(t);return p[0]+'-'+p2(p[1])+'-'+p2(p[2])};
+const withTime=(t,s)=>{const [y,m,d]=parts(t),[h,i,c=0]=s.split(':').map(Number);return utc()?Date.UTC(y,m-1,d,h,i,c):new Date(y,m-1,d,h,i,c).getTime()};
+const dur=m=>Math.floor(m/60)+':'+p2(Math.round(m)%60);
+const chrono=ms=>{const s=Math.max(0,Math.floor(ms/1000));return(s>=3600?Math.floor(s/3600)+':':'')+p2(Math.floor(s/60)%60)+':'+p2(s%60)};
+const fr=(d,o)=>/^\d{4}-\d\d-\d\d$/.test(d||'')?new Date(d+'T12:00').toLocaleDateString('fr-FR',o||{day:'numeric',month:'short',year:'numeric'}):'Date ?';
+function pDur(v){ // "1:25" "1h25" "125" (=1 h 25) "1,5" (=1 h 30) -> minutes
+  v=String(v??'').trim().toLowerCase();if(!v)return null;let m;
+  if(m=v.match(/^(\d+)\s*[:h]\s*(\d{0,2})/))return +m[1]*60+ +(m[2]||0);
+  if(/^\d+[.,]\d+$/.test(v))return Math.round(parseFloat(v.replace(',','.'))*60);
+  if(/^\d+$/.test(v))return v.length<3?+v:+v.slice(0,-2)*60+ +v.slice(-2);return null}
+const pTime=v=>{const m=String(v??'').match(/^(\d{1,2})\s*[:hH]?\s*(\d{2})/);return m&&+m[1]<24&&+m[2]<60?p2(m[1])+':'+m[2]:''};
+const span=(a,b)=>{if(!a||!b)return null;const f=s=>+s.slice(0,2)*60+ +s.slice(3,5);return(f(b)-f(a)+1440)%1440};
+const imm=s=>String(s??'').trim().toUpperCase();
+const nor=s=>imm(s).replace(/[^A-Z0-9]/g,'');
+
+/* ---------- champs du carnet ---------- */
+// Mêmes colonnes, dans le même ordre, que le carnet papier (format européen, colonnes 1 à 12).
+// [clé, nom complet, type, groupe, en-tête court]
+const F=[['date','Date','date','Date',''],
+['dep','Lieu de départ','imm','Départ','Lieu'],['hd','Heure de départ','time','Départ','Heure'],
+['arr',"Lieu d'arrivée",'imm','Arrivée','Lieu'],['ha',"Heure d'arrivée",'time','Arrivée','Heure'],
+['ty','Constructeur, modèle, variante','txt','Aéronef','Modèle'],['av','Immatriculation','imm','Aéronef','Immat'],
+['se','SE (monomoteur)','chk','Monopilote','SE'],['me','ME (multimoteur)','chk','Monopilote','ME'],
+['mp','Temps de vol multipilote','dur','Multi-pilote',''],['tt','Durée totale du vol','dur','Durée totale',''],['nom','Nom du commandant de bord','txt','Nom du CDB',''],
+['dj','Décollages jour','int','Décollages','Jour'],['dn','Décollages nuit','int','Décollages','Nuit'],
+['aj','Atterrissages jour','int','Atterrissages','Jour'],['an','Atterrissages nuit','int','Atterrissages','Nuit'],
+['nuit','Nuit','dur','Condition opérationnelle','Nuit'],['ifr','IFR','dur','Condition opérationnelle','IFR'],
+['cdb','CDB','dur','Fonction à bord','CDB'],['cop','Copilote','dur','Fonction à bord','Copilote'],['dc','Double commande','dur','Fonction à bord','Double'],['inst','Instructeur','dur','Fonction à bord','Instruc-teur'],
+['sd','Date de la session','date','Simulateur','Date'],['st','Type de simulateur','txt','Simulateur','Type'],['sm','Durée de la session','dur','Simulateur','Durée'],
+['obs','Remarques','long','Remarques',''],['rem','Dont remorquages (pour le total)','int','Remarques','Rem.']];
+const GR=[...new Set(F.map(f=>f[3]))].map(g=>[g,F.filter(f=>f[3]===g)]);
+const yes=v=>v===true||/^(true|x|y|1|oui|v|✓)$/i.test(String(v??'').trim());
+const FL=Object.fromEntries(F.map(f=>[f[0],f[1]]));
+const norm=r=>{const o={};for(const [k,,t] of F){let v=r[k];if(v==null||v==='')continue;v=t==='chk'?(yes(v)||''):t==='dur'?(typeof v==='number'?v:pDur(v)):t==='int'?parseInt(v,10):t==='time'?pTime(v):t==='imm'?imm(v):String(v).trim();if(v!==''&&v!=null&&!Number.isNaN(v))o[k]=v}return o};
+const raw=o=>{const r={};for(const [k,,t] of F)if(o[k]!=null)r[k]=t==='chk'?true:t==='dur'?dur(o[k]):String(o[k]);return r};
+const sorted=()=>all('vol').sort((a,b)=>((b.date||'')+(b.hd||'')).localeCompare((a.date||'')+(a.hd||'')));
+
+/* ---------- remorquage ---------- */
+const EV={start:'Mise en route',taxi:'Roulage',off:'Décollage',rel:'Largage',land:'Atterrissage',stop:'Coupure moteur',fuel:'Refuel'};
+const NEXT={start:['taxi',['stop']],taxi:['off',['stop']],off:['land',[]],rel:['land',[]],land:['off',['taxi','stop']],stop:['start',[]],fuel:['start',[]]};
+const live=()=>all('tow').filter(t=>!t.fin).sort((a,b)=>b.u-a.u)[0];
+function calc(t){
+  const r={lifts:[],mot:0,bloc:0,vol:0,l:0,last:null,run:null};let st=null,tx=null,cur=null;
+  for(const e of t.ev){if(e.y==='start'){st=e.t;tx=null}
+    if(e.y==='taxi'&&st&&!tx)tx=e.t;
+    if(e.y==='off'){cur={g:e.g||'',off:e.t};r.lifts.push(cur)}
+    if(e.y==='rel'&&cur){cur.rel=e.t;cur.alt=e.alt}
+    if(e.y==='land'&&cur){cur.land=e.t;r.vol+=flt(cur.off,e.t);cur=null}
+    if(e.y==='stop'&&st){r.mot+=Math.floor(e.t/1000)*1000-Math.floor(st/1000)*1000;r.bloc+=flt(tx||st,e.t);st=null}
+    if(e.y==='fuel')r.l+=+e.l||0;r.last=e}
+  r.motx=r.mot;for(const k of['mot','bloc','vol'])r[k]=Math.round(r[k]/60000);
+  r.run=st;r.cur=cur;r.tows=r.lifts.filter(x=>x.g!=='-').length;r.lands=t.ev.filter(e=>e.y==='land').length;return r}
+// Une rotation moteur (mise en route à coupure) peut couvrir plusieurs remorquages.
+function cycles(t){const C=[];let c=null,x=null,tx=null;const N=()=>(C.push(c={lifts:[]}),x=tx=null,c);
+  for(const e of t.ev){if(e.y==='start'){N().start=e.t;continue}if(!c)N();
+    if(e.y==='taxi')tx=e.t;if(e.y==='off'){c.lifts.push(x={g:e.g||'',tx,off:e.t});tx=null}
+    if(e.y==='rel'&&x){x.rel=e.t;x.alt=e.alt}if(e.y==='land'&&x){x.land=e.t;x=null}
+    if(e.y==='stop')c.stop=e.t;if(e.y==='fuel'){c.l=(c.l||0)+(+e.l||0)}
+    c.tx=tx}
+  for(const k of C)if(!k.lifts.length)k.lifts.push({g:t.g||'',tx:k.tx,none:true});return C}
+const hs=t=>t?`${hm(t)}<small>${hms(t).slice(5)}</small>`:'–',hr=t=>t?hm(rmin(t)):'–',mn=ms=>dur(Math.round(ms/60000)),mx=c=>sx(Math.floor(c.stop/1000)*1000-Math.floor(c.start/1000)*1000);
+function table(t){const k=calc(t);
+  return `<div class="scroll" tabindex="0" role="region" aria-label="Tableau des remorquages"><table><thead><tr><th class="name">Immat planeur</th>${['Mise en route','Roulage','Déco','Posé','Coupure','Temps remorquage','Temps moteur','Refuel'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${cycles(t).map(c=>c.lifts.map((x,i)=>{const sp=v=>i?'':`<td rowspan="${c.lifts.length}">${v}</td>`;
+    return `<tr><td class="name">${x.g?esc(gl(x.g)):x.none?'–':'<span class="warn">À renseigner</span>'}</td>${sp(hs(c.start))}<td>${hs(x.tx)}</td><td>${hr(x.off)}</td><td>${hr(x.land)}</td>${sp(hs(c.stop))}<td>${x.land?mn(flt(x.off,x.land)):x.off?'en vol':'–'}</td>${sp(c.start&&c.stop?mx(c):c.start&&!t.fin?'en cours':'–')}${sp(c.l==null?'–':c.l?esc(c.l)+' L':'Non')}</tr>`}).join('')).join('')}</tbody><tfoot><tr><td class="name">${k.tows} rem.</td><td></td><td></td><td></td><td></td><td></td><td>${dur(k.vol)}</td><td>${sx(k.motx)}</td><td>${k.l} L</td></tr></tfoot></table></div>`}
+// La ligne du carnet suit les horaires corrigés, sauf les cases que le pilote a changées lui-même.
+function putTow(o,n){const v=all('vol').find(v=>v.tow===o.id);if(v&&!n.del&&n.ev.length&&o.ev.length){const a=norm(raw(towToVol(o))),b=norm(raw(towToVol(n))),d={};for(const [f] of F)if((v[f]??null)===(a[f]??null)&&(a[f]??null)!==(b[f]??null))d[f]=b[f];if(Object.keys(d).length)put({...v,...d})}return put(n)}
+let lastTap=0;
+function stamp(y,x){
+  const now=Date.now();if(now-lastTap<1200)return;lastTap=now; // évite le double appui
+  let t=live();const d=$('t-av')?{av:imm($('t-av').value),terrain:$('t-te').value.trim().toUpperCase()}:{};
+  if(!t)t={id:nid('t'),k:'tow',ev:[],g:'',...d};else t={...t,ev:[...t.ev]};
+  const e={y,t:now,...x};if(y==='off'){e.g=t.g||'';t.g=''}
+  t.ev.push(e);put(t);if(d.terrain&&!cfg().terrains.length)setCfg({terrain:d.terrain,terrains:[{i:d.terrain,t:''}]});
+  try{navigator.vibrate?.(60)}catch{}wake();render();main.scrollTop=0;
+  toast(`${EV[y]} ${hms(now)}`,()=>{const c=items[t.id];const ev=c.ev.filter(q=>q.t!==now);put({...c,ev,g:y==='off'?e.g:c.g,del:!ev.length||undefined});render()})}
+let wl;async function wake(){try{if(live()&&(!wl||wl.released))wl=await navigator.wakeLock.request('screen')}catch{}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+// Règle du pilote : 0 à 30 s, minute en cours ; 31 à 59 s, minute suivante.
+const rmin=t=>{const m=Math.floor(t/60000);return(m+(Math.floor(t/1000)%60>30?1:0))*60000};
+const flt=(a,b)=>Math.max(0,rmin(b)-rmin(a)); // temps de remorquage, sur heures arrondies
+const sx=ms=>{const v=Math.floor(ms/1000);return Math.floor(v/3600)+':'+p2(Math.floor(v/60)%60)+':'+p2(v%60)}; // temps exact
+const recent=()=>{const n={};for(const t of all('tow'))for(const e of t.ev)if(e.g)n[e.g]=Math.max(n[e.g]||0,e.t);return n};
+function scene(y){ // vue de dessus, remorqueur et planeur à la même échelle
+  const fly=y==='off'||y==='rel',tow=y==='taxi'||y==='off',sep=y==='rel';
+  return `<svg viewBox="0 0 360 126" aria-hidden="true"><g class="mv" stroke="var(--ink)" opacity="${fly?0:.35}"><path d="M0 22H360M0 104H360" stroke-width="1"/><path d="M0 63H360" stroke-width="1.500" stroke-dasharray="20 14"/></g>
+<path class="mv" d="M88 63H217" stroke="var(--ink)" stroke-width="1" opacity="${tow?1:0}"/>
+<g class="mv" fill="var(--ink)" style="transform:${sep?'translate(52px,56px) rotate(-14deg)':'translate(68px,63px)'};opacity:${tow||sep?1:0}"><path d="M20 0C19-2.300 14-3 9-2.800C2-2.400-4-1.100-10-.9L-28-.6V.6L-10 .9C-4 1.100 2 2.400 9 2.800C14 3 19 2.300 20 0z"/><path d="M4.500-2L3.600-30 .6-52.500H-1.200L-2.600-30-3.200-2V2L-2.600 30-1.200 52.500H.6L3.600 30 4.500 2z"/><path d="M-24.500 0L-25.300-9H-27.600L-28.500 0-27.600 9H-25.300z"/><path d="M14.500 0C13-1.500 9-1.700 6.500-1.300V1.300C9 1.700 13 1.500 14.500 0z" fill="var(--sky)"/></g>
+<g class="mv" fill="var(--ink)" style="transform:translate(${tow||sep?248:180}px,63px)"><path d="M17 0C17-2.600 15-4.100 11-4.200L-4-4C-12-3.400-22-1.700-31-1V1C-22 1.700-12 3.400-4 4L11 4.200C15 4.100 17 2.600 17 0z"/><path d="M7.500-3L7-20 4.500-29.500Q1-31.500-3.500-30.200L-5.500-20-6-3V3L-5.500 20-3.500 30.200Q1 31.500 4.500 29.500L7 20 7.500 3z"/><path d="M-24.500-1L-25.500-11Q-28-12-31-11L-31.500 0-31 11Q-28 12-25.500 11L-24.500 1z"/><path d="M17.200-7H18.400V7H17.200z"/><path d="M8-3Q3.500-3.600-3-2.700V2.700Q3.500 3.600 8 3Q9 0 8-3z" fill="var(--sky)"/></g></svg>`}
+const chip=(a,v,l,s,on)=>`<button type="button" class="c${on?' on':''}" data-a="${a}" data-v="${esc(v)}" aria-pressed="${!!on}">${esc(l)}${s?`<small>${esc(s)}</small>`:''}</button>`;
+const kp=l=>`<div class="kp">${l.map(([a,b])=>`<div><b>${esc(b)}</b>${a}</div>`).join('')}</div>`;
+const gl=g=>g==='-'?'Sans planeur':g||'Planeur à renseigner';
+function evList(t){let n=0;const nb=t.ev.map(e=>e.y==='off'?++n:n);return t.ev.map((e,i)=>`<button class="li ev" data-a="ev" data-v="${t.id}|${i}"><span class="h">${hms(e.t)}</span><span class="x"><b>${EV[e.y]}</b>${e.y==='off'?`<span class="${e.g?'':'warn'}">n° ${nb[i]}, ${esc(gl(e.g))}</span>`:e.y==='rel'&&e.alt?`<span>${esc(e.alt)} m</span>`:e.y==='fuel'?`<span>${e.l?esc(e.l)+' L':'Pas de refuel'}</span>`:''}</span><span class="soft sm">Modifier</span></button>`).reverse().join('')}
+const bk=t=>{const e=t.ev.at(-1);return `<button class="b" style="width:100%;margin-top:22px;min-height:52px" data-a="back">Annuler : ${EV[e.y]} ${hms(e.t)}</button>`};
+const avCh=(te,v)=>cfg().avions.filter(a=>at(a,te)).map(a=>chip('av',a.i,a.i,a.t,a.i===v)).join('')||'<p class="soft">Aucun avion lié à ce terrain.</p>';
+function avAt(te){const l=cfg().avions.filter(a=>at(a,te)),p=all('tow').filter(x=>x.fin&&x.av&&(!te||x.terrain===te)).sort((a,b)=>b.fin-a.fin)[0]?.av;return p&&(l.some(a=>a.i===p)||!cfg().avions.some(a=>a.i===p))?p:l[0]?.i||''}
+function mark(id,v){document.querySelectorAll(`#${id} .c`).forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function setTe(v){ // choisir un terrain ne propose que ses avions
+  const cur=cfg().avions.find(a=>a.i===imm($('t-av').value));if(!$('t-av').value||cur&&!at(cur,v))$('t-av').value=avAt(v);
+  mark('tch',v);const e=$('avc');if(e)e.innerHTML=avCh(v,imm($('t-av').value))}
+let others=false;
+function vTow(){
+  const t=live(),c=cfg(),k=t&&calc(t),y=k?.last?.y,past=all('tow').filter(x=>x.fin).sort((a,b)=>b.ev[0]?.t-a.ev[0]?.t);
+  let h=`<div class="sky"><div class="w"><h1>${t?esc(t.av||'Remorquage'):'Remorquage'}</h1><div class="clk" id="clk">${hms(Date.now())}</div><div class="el" id="el"></div></div>${scene(y)}</div><div class="w">`;
+  if(!t){
+    const te=past[0]?.terrain&&!c.terrain?past[0].terrain:c.terrain,la=avAt(te);
+    h+=`<div class="g2" style="margin-bottom:8px"><label>Avion remorqueur<input id="t-av" value="${esc(la)}" placeholder="F-…" autocapitalize="characters" autocomplete="off"></label><label>Terrain<input id="t-te" value="${esc(te)}" placeholder="LF…" autocapitalize="characters" autocomplete="off"></label></div>${c.terrains.length>1?`<p class="soft sm" style="margin:12px 0 0">Terrain</p><div class="chips" id="tch">${c.terrains.map(x=>chip('te',x.i,x.i,x.t,x.i===te)).join('')}</div>`:''}${c.avions.length?`<p class="soft sm" style="margin:12px 0 0">Avion</p><div class="chips" id="avc">${avCh(te,la)}</div>`:''}<div style="height:10px"></div>${go('start')}`;
+  }else if(y==='stop'){
+    h+=`<h2 style="margin-top:0">Refuel ?</h2><label>Litres ajoutés<input id="t-l" inputmode="decimal" placeholder="Ex. 45" autocomplete="off"></label><div class="alt"><button class="b s" data-a="fuel">Enregistrer le plein</button><button class="b" data-a="nofuel">Pas de refuel</button></div>${bk(t)}`;
+  }else if(y==='fuel'){
+    h+=go('start')+`<div class="alt"><button class="b p" data-a="close">Terminer la journée</button></div>${bk(t)}`;
+  }else{
+    const [nx,o]=NEXT[y];h+=go(nx);
+    if(o.length)h+=`<div class="alt">${o.map(s=>`<button class="b" data-a="st" data-v="${s}">${EV[s]}</button>`).join('')}</div>`;
+    h+=bk(t);
+    if(y==='rel')h+=`<label style="margin-top:18px">Hauteur de largage en mètres (facultatif)<input id="t-alt" inputmode="numeric" value="${esc(k.last.alt||'')}" placeholder="Ex. 500"></label>`;
+    h+=picker(t,k,y);
+  }
+  if(t)h+=`<div class="hd"><h2>Journée en cours</h2><button class="b" data-a="edit" data-v="${t.id}">Modifier</button></div>${table(t)}<p style="margin-top:18px"><button class="b" style="color:var(--warn);border-color:var(--warn);width:100%" data-a="ask" data-v="${t.id}">Annuler la journée</button></p>`;
+  if(past.length)h+=`<h2>Journées passées</h2>${past.slice(0,60).map(x=>{const q=calc(x);return`<button class="li" data-a="day" data-v="${x.id}"><span class="x"><b>${fr(ymd(x.ev[0]?.t),{weekday:'short',day:'numeric',month:'long',year:'numeric'})}</b><span>${esc(x.av||'Avion ?')} ${esc(x.terrain||'')}</span></span><span class="h">${q.tows} rem.</span></button>`}).join('')}`;
+  return h+'</div>'}
+const GI={start:'<path d="M12 3v9M7 6.200a8 8 0 1 0 10 0"/>',taxi:'<path d="M5 6l6 6-6 6M12 6l6 6-6 6"/>',off:'<path d="M3 21h18M5 16L18 5M10.500 4.500H18.500V12.500"/>',land:'<path d="M3 21h18M5 4L18 15.500M18.500 8V16H10.500"/>'};
+const SEQ=['start','taxi','off','land','stop'];
+// la barre du bas situe l'étape dans la séquence : mise en route, roulage, décollage, atterrissage, coupure
+const go=y=>`<button class="go" data-a="st" data-v="${y}"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${GI[y]}</svg></span><span>${EV[y]}</span><span class="sg" aria-hidden="true">${SEQ.map((s,i)=>`<i class="${i<SEQ.indexOf(y)?'f':s===y?'n':''}"></i>`).join('')}</span></button>`;
+function picker(t,k,y){
+  const fly=!!k.cur,sel=fly?k.cur.g:t.g||'',r=recent(),g=[...cfg().planeurs].sort((a,b)=>(r[b.i]||0)-(r[a.i]||0)),far=g.filter(p=>!at(p,t.terrain)&&p.i!==sel),f=others?g:g.filter(p=>!far.includes(p));
+  return `<h2>${fly?'Planeur en remorque':'Prochain planeur'}</h2><div class="chips" id="gch">${f.map(p=>chip('gl',p.i,p.i,p.t,p.i===sel)).join('')}${chip('gl','-','Sans planeur','vol à vide',sel==='-')}</div>${far.length?`<button class="t" style="padding-left:0" data-a="others">${others?'Masquer les planeurs des autres terrains':`Voir ${far.length} planeur${far.length>1?'s':''} d'autres terrains`}</button>`:''}<div class="row"><input id="t-g" style="flex:1" aria-label="Immatriculation du planeur" placeholder="Ou taper l'immatriculation" autocapitalize="characters" autocomplete="off" value="${sel==='-'?'':esc(sel)}"><button class="b" id="addg" data-a="addg" ${!sel||sel==='-'||g.some(p=>p.i===sel)?'hidden':''}>Ajouter au parc</button></div>`}
+function setG(v){ // sans re-rendu : un appui sur le grand bouton ne doit jamais être perdu
+  const t=live();if(!t)return;const k=calc(t);
+  if(k.cur){const ev=t.ev.map(e=>e.y==='off'&&e.t===k.cur.off?{...e,g:v}:e);put({...t,ev})}else put({...t,g:v});
+  document.querySelectorAll('#gch .c').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $('addg').hidden=!v||v==='-'||cfg().planeurs.some(p=>p.i===v)}
+function tick(){const c=$('clk');if(!c)return;const n=Date.now();c.textContent=hms(n);const t=live();if(!t)return;const k=calc(t);
+  $('el').textContent=k.cur?`En vol depuis ${chrono(n-k.cur.off)}, ${k.last.y==='rel'?'planeur largué':gl(k.cur.g)}`:k.run?`Moteur tournant depuis ${chrono(n-k.run)}`:`Moteur coupé, ${k.tows} remorquage${k.tows>1?'s':''}`}
+setInterval(tick,250);
+function towToVol(t){
+  const k=calc(t),c=cfg(),f=y=>t.ev.find(e=>e.y===y)?.t,l=y=>t.ev.filter(e=>e.y===y).pop()?.t,m=c.temps,n={};
+  for(const x of k.lifts)if(x.g&&x.g!=='-')n[x.g]=(n[x.g]||0)+1;
+  const a=m==='vol'?f('off'):m==='bloc'?f('taxi')||f('start'):f('start'),b=m==='vol'?l('land'):l('stop'),tt=m==='vol'?k.vol:m==='bloc'?k.bloc:k.mot;
+  return{date:ymd(t.ev[0].t),av:t.av,ty:c.avions.find(q=>q.i===t.av)?.t||'',dep:t.terrain,arr:t.terrain,hd:a?hm(rmin(a)):'',ha:b?hm(rmin(b)):'',se:true,tt,cdb:tt,dj:k.lifts.length,aj:k.lands,rem:k.tows,nom:c.nom||'',obs:[k.tows?`${k.tows} remorquage${k.tows>1?'s':''}`:'',Object.entries(n).map(([g,q])=>g+(q>1?' ×'+q:'')).join(', '),k.l?`Refuel ${k.l} L`:''].filter(Boolean).join('. ')}}
+
+/* ---------- carnet ---------- */
+let q='',lim=80;
+const sum=(l,k)=>l.reduce((s,v)=>s+(+v[k]||0),0);
+function vVols(){const n=rev?.rows.length;return `<div class="w"><h1>Carnet de vol</h1><div class="alt" style="margin-top:14px"><button class="b s" data-a="new">Ajouter un vol</button><button class="b" data-a="tab" data-v="photo">Importer par photo</button></div>${work||n?`<p><button class="t warn" style="padding-left:0" data-a="tab" data-v="photo">${work?'Lecture de photo en cours':`${n} ligne${n>1?'s':''} lue${n>1?'s':''} à vérifier`}</button></p>`:''}<input id="q" type="search" style="margin-top:14px" placeholder="Chercher : avion, terrain, 2026-07, nuit…" aria-label="Chercher un vol" value="${esc(q)}"><div id="vl">${volList()}</div></div>`}
+function volList(){
+  const a=sorted();if(!a.length)return `<h2>Votre carnet est vide</h2><p>Photographiez une page de votre carnet papier, ou saisissez un premier vol.</p>`;
+  const w=q.toLowerCase().split(/\s+/).filter(Boolean),l=w.length?a.filter(v=>{const s=[v.date,fr(v.date,{day:'numeric',month:'long',year:'numeric'}),v.av,v.ty,v.dep,v.arr,v.nom,v.obs,v.nuit||v.an?'nuit':'',v.dc?'double commande dc':'',v.cdb?'cdb':'',v.rem?'remorquage':'',v.ifr?'ifr':''].join(' ').toLowerCase();return w.every(x=>s.includes(x))}):a;
+  const an=w.length?{}:cfg().ant||{},S=k=>sum(l,k)+(+an[k]||0),d90=new Date(Date.now()-90*864e5),lim90=d90.getFullYear()+'-'+p2(d90.getMonth()+1)+'-'+p2(d90.getDate());
+  let h=kp([[w.length?'Heures trouvées':'Total',dur(S('tt'))],['CDB',dur(S('cdb'))],['Double commande',dur(S('dc'))],['Nuit',dur(S('nuit'))],['Atterrissages',S('aj')+S('an')],['Remorquages',S('rem')],['Atterrissages sur 90 j',sum(a.filter(v=>v.date>=lim90),'aj')+sum(a.filter(v=>v.date>=lim90),'an')]]);
+  const val=(v,[k,,t])=>{const x=v[k];return x==null||x===''?'':t==='chk'?'✓':t==='dur'?dur(x):t==='date'?String(x).replace(/^\d\d(\d\d)-(\d\d)-(\d\d)$/,'$3/$2/$1'):esc(x)};
+  if(l.length)h+=`<div class="scroll cv${lim>300?' big':''}" tabindex="0" role="region" aria-label="Carnet de vol, même tableau que le carnet papier"><table><thead><tr>${GR.map(([g,f])=>f.length>1?`<th colspan="${f.length}" scope="colgroup">${g}</th>`:`<th rowspan="2"${g==='Date'?' class="name"':''}>${g}</th>`).join('')}</tr><tr>${GR.filter(g=>g[1].length>1).flatMap(g=>g[1]).map(f=>`<th>${f[4]||f[3]}</th>`).join('')}</tr></thead><tbody>${l.slice(0,lim).map(v=>`<tr data-a="vol" data-v="${esc(v.id)}">${F.map((f,i)=>i?`<td${f[0]==='obs'?' class="ob"':''}>${val(v,f)}</td>`:`<td class="name"><button>${val(v,f)||'Date ?'}</button></td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr>${F.map((f,i)=>i?`<td>${f[2]==='dur'?(S(f[0])?dur(S(f[0])):''):f[2]==='int'?S(f[0])||'':''}</td>`:'<td class="name">Total</td>').join('')}</tr></tfoot></table></div>`;
+  if(!l.length)h+='<p>Aucun vol ne correspond.</p>';if(l.length>lim)h+=`<p style="margin-top:14px"><button class="b" data-a="more">Voir plus (${l.length-lim})</button></p>`;return h}
+
+/* ---------- fenêtres ---------- */
+let ed=null; // {m:'vol'|'rev'|'close'|'ev'|'info'|'day', id, i, r:{valeurs saisies}}
+function open(e){ed=e;draw();if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function close(){ed=null;if(dlg.open)dlg.close()}
+dlg.addEventListener('close',()=>{if(ed){ed=null}});
+function inp(k,l,t){const v=esc(ed.r[k]??''),d=(ed.dt||[]).includes(k)?' class="dt"':'';
+  const x=t==='long'?`<textarea id="f-${k}" data-f="${k}" rows="2"${d}>${v}</textarea>`:`<input id="f-${k}" data-f="${k}"${/^(dep|arr|terrain)$/.test(k)?' list="dtr"':''}${d} value="${v}" autocomplete="off" ${t==='date'?'type="date"':t==='time'?'type="time"':t==='tims'?'type="time" step="1"':t==='dur'?'inputmode="decimal" placeholder="0:00" data-dur':t==='int'?'inputmode="numeric" placeholder="0"':t==='imm'?'autocapitalize="characters"':''}>`;
+  if(t==='chk')return `<label class="ck"><input type="checkbox" id="f-${k}" data-f="${k}"${d} ${yes(ed.r[k])?'checked':''}>${l}</label>`;
+  return `<label${t==='long'?' style="grid-column:1/-1"':''}>${l}${x}</label>`}
+function draw(){
+  const m=ed.m;let h='';
+  if(m==='vol'||m==='rev'||m==='close'){
+    h=`<h2>${m==='close'?'Porter la journée au carnet':m==='rev'?'Corriger la ligne lue':ed.id?'Modifier le vol':'Nouveau vol'}</h2>${m==='close'?'<p class="soft">Rempli à partir de vos horaires. Vérifiez, puis enregistrez.</p>':''}${ed.dt?.length?'<p class="warn">Cadre orange : lecture incertaine, à comparer avec la photo.</p>':''}${urls.has(ed.p)?`<div class="ph" tabindex="0" style="height:190px"><img alt="Page photographiée, à faire défiler" src="${ed.p}"></div>`:''}${GR.map(([g,f])=>{const b=`<div class="g2">${f.map(x=>inp(...x)).join('')}</div>${g==='Durée totale'?`<p class="soft sm">Taper 125 pour 1 h 25. Reporter cette durée en :</p><div class="row">${[['cdb','CDB'],['dc','Double commande'],['cop','Copilote'],['inst','Instructeur']].map(([k,l])=>`<button type="button" class="b" data-a="fill" data-v="${k}">${l}</button>`).join('')}</div>`:''}`;
+      return g==='Simulateur'?`<details${f.some(x=>ed.r[x[0]])?' open':''}><summary>Session de simulateur</summary>${b}</details>`:`<fieldset><legend>${g}</legend>${b}</fieldset>`}).join('')}`;
+    h+=act(m==='rev'?'Valider la ligne':m==='close'?'Enregistrer et terminer':'Enregistrer',m==='vol'&&ed.id?'Supprimer':'');
+  }else if(m==='ev'){
+    const y=ed.r.y;h=`<h2>${ed.i==null?'Ajouter un horaire':'Modifier'}</h2><div class="g2"><label>Étape<select id="f-y" data-f="y">${Object.entries(EV).map(([k,l])=>`<option value="${k}"${k===y?' selected':''}>${l}</option>`).join('')}</select></label>${inp('h','Heure','tims')}${y==='off'?`<label style="grid-column:1/-1">Planeur<input id="f-g" data-f="g" list="dgl" autocapitalize="characters" autocomplete="off" value="${esc(ed.r.g==='-'?'':ed.r.g||'')}" placeholder="Vide = à renseigner"></label><datalist id="dgl">${cfg().planeurs.map(p=>`<option value="${esc(p.i)}">${esc(p.t)}`).join('')}</datalist><label class="row" style="grid-column:1/-1"><input id="f-solo" type="checkbox" data-solo ${ed.r.g==='-'?'checked':''} style="margin:0"> Sans planeur</label>`:y==='rel'?inp('alt','Hauteur (m)','int'):y==='fuel'?inp('l','Litres','int'):''}</div>`+act('Enregistrer',ed.i==null?'':'Supprimer');
+  }else if(m==='info')h=`<h2>Avion et terrain</h2><div class="g2">${inp('av','Avion remorqueur','imm')}${inp('terrain','Terrain','imm')}</div>`+act('Enregistrer');
+  else if(m==='ask'){const t=items[ed.id],k=calc(t),n=t.ev.length,o=!t.fin;h=`<h2>${o?'Annuler':'Supprimer'} toute la journée ?</h2><p>${esc(t.av||'Avion ?')}, ${fr(ymd(t.ev[0]?.t),{day:'numeric',month:'long'})} : ${k.tows} remorquage${k.tows>1?'s':''} et ${n} horaire${n>1?'s':''} seront effacés.</p>${o?'':'<p>Le vol déjà porté au carnet est conservé.</p>'}<div class="act"><button type="button" class="b p" data-a="x">Garder la journée</button><button type="button" class="b" style="color:var(--warn);border-color:var(--warn)" data-a="kill">${o?'Oui, tout annuler':'Oui, supprimer'}</button></div>`}
+  else if(m==='day'||m==='edit'){const t=items[ed.id],v=all('vol').find(v=>v.tow===t.id),top=`<h2 style="margin:0">${fr(ymd(t.ev[0]?.t),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h2>`;
+    h=m==='day'?`<div class="hd" style="margin:0">${top}<button type="button" class="b" data-a="edit" data-v="${t.id}">Modifier</button></div><p>${esc(t.av||'Avion ?')} ${esc(t.terrain||'')}</p>${table(t)}<div class="act"><button type="button" class="b p" data-a="x">Fermer</button></div>`
+    :`${top}<p>${esc(t.av||'Avion ?')} ${esc(t.terrain||'')}. Touchez un horaire pour le corriger.</p>${evList(t)}<div class="alt" style="grid-auto-flow:row"><button type="button" class="b" data-a="evnew" data-v="${t.id}">Ajouter un horaire oublié</button><button type="button" class="b" data-a="towinfo" data-v="${t.id}">Changer l'avion ou le terrain</button>${v?`<button type="button" class="b" data-a="line" data-v="${v.id}">Modifier la ligne du carnet (nuit, observations…)</button>`:''}<button type="button" class="b" style="color:var(--warn);border-color:var(--warn)" data-a="ask" data-v="${t.id}">${t.fin?'Supprimer':'Annuler'} la journée</button></div><div class="act"><button type="button" class="b p" data-a="done">Terminé</button></div>`}
+  dlg.innerHTML=`<form id="ef" novalidate>${h}${trList()}</form>`}
+const act=(s,d)=>`<p class="warn" id="ferr" role="alert"></p><div class="act">${d?`<button type="button" class="b" data-a="del">${d}</button>`:''}<button type="button" class="b" data-a="x">Annuler</button><button class="b s">${s}</button></div>`;
+dlg.addEventListener('input',e=>{const k=e.target.dataset.f;if(k)ed.r[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;if('solo' in e.target.dataset){ed.r.g=e.target.checked?'-':'';draw()}});
+dlg.addEventListener('change',e=>{const d=e.target.dataset;
+  if('dur' in d){const m=pDur(e.target.value);if(m!=null)e.target.value=ed.r[d.f]=dur(m)}
+  if((d.f==='hd'||d.f==='ha')&&!ed.r.tt){const s=span(ed.r.hd,ed.r.ha);if(s!=null)$('f-tt').value=ed.r.tt=dur(s)}
+  if(d.f==='av'&&$('f-ty')&&!ed.r.ty){const a=cfg().avions.find(a=>nor(a.i)===nor(ed.r.av));if(a?.t)$('f-ty').value=ed.r.ty=a.t}
+  if(d.f==='y')draw()});
+dlg.addEventListener('submit',e=>{e.preventDefault();const m=ed.m,r=ed.r,bad=s=>{$('ferr').textContent=s};
+  if(m==='vol'||m==='close'||m==='rev'){
+    const o=norm(r);if(!o.date)return bad('Indiquez la date du vol.');
+    const w=F.filter(f=>f[2]==='dur').map(f=>f[0]).find(k=>r[k]&&pDur(r[k])==null);if(w)return bad(`Durée illisible : ${FL[w]}. Exemple : 1:25.`);
+    if(m==='rev'){rev.rows[ed.i]={...rev.rows[ed.i],d:o,dt:[],on:true,dup:isDup(o)};saveRev();close();render();return}
+    const old=ed.id&&m==='vol'?items[ed.id]:{};put({...(old.tow?{tow:old.tow}:{}),...(old.tg?{tg:old.tg}:{}),...(m==='close'?{tow:ed.id}:{}),...o,k:'vol',id:m==='vol'&&ed.id||nid('v')});
+    if(m==='close'){put({...items[ed.id],fin:Date.now()});try{wl?.release()}catch{}}
+    close();render();toast(m==='close'?'Journée terminée et portée au carnet.':'Vol enregistré.')
+  }else if(m==='ev'){
+    if(!/^\d\d:\d\d/.test(r.h||''))return bad("Indiquez l'heure.");
+    const t=items[ed.id],o=ed.i==null?null:t.ev[ed.i],n={y:r.y,t:withTime(o?.t||t.ev[0]?.t||Date.now(),r.h)};
+    if(o&&hms(o.t)===r.h)n.t=o.t;
+    if(r.y==='off')n.g=r.g==='-'?'-':imm(r.g);if(r.y==='rel'&&r.alt)n.alt=r.alt;if(r.y==='fuel')n.l=parseFloat(String(r.l||0).replace(',','.'))||0;
+    const ev=t.ev.filter((_,i)=>i!==ed.i);ev.push(n);ev.sort((a,b)=>a.t-b.t);back(putTow(t,{...t,ev}))
+  }else if(m==='info'){const o=items[ed.id];back(putTow(o,{...o,av:imm(r.av),terrain:imm(r.terrain)}))}});
+function back(t){render();if(!t.del&&t.ev.length)open({m:'edit',id:t.id,r:{}});else close()}
+
+/* ---------- lecture photo ---------- */
+let sample=null,maxImg=5,urls=new Set,rev=ls.get('cdv-rev',null),opt=ls.get('cdv-opt',{an:'',col:''}),work=null,url=null,ctl=null;
+const saveRev=()=>ls.set('cdv-rev',rev),key=()=>ls.get('cdv-key','');
+const isDup=d=>all('vol').some(v=>v.date===d.date&&nor(v.av)===nor(d.av)&&((v.hd&&v.hd===d.hd)||(!(v.hd&&d.hd)&&v.tt===d.tt)));
+// Journée à plusieurs vols : la durée totale est normalement plus courte que l'écart des horaires.
+const odd=d=>{const s=span(d.hd,d.ha);return s!=null&&d.tt!=null&&(d.tt-s>1||(!((d.aj||0)+(d.an||0)>1||d.rem>1)&&s-d.tt>1))};
+const fct=d=>{const x=(d.cdb||0)+(d.cop||0)+(d.dc||0);return d.tt!=null&&x>0&&Math.abs(x-d.tt)>1};
+const PR=()=>`Tu lis une page photographiée d'un carnet de vol avion français, manuscrit. La première image est la page entière ; les suivantes sont des agrandissements de la MÊME page (haut gauche, haut droite, bas gauche, bas droite) qui se chevauchent. Sers-t'en pour déchiffrer, sans compter une ligne deux fois. Une double page se lit comme un seul tableau : chaque ligne continue sur la page de droite. La page peut être courbée : suis bien chaque ligne.
+Colonnes habituelles, de gauche à droite : 1 date (jj/mm/aa) ; 2 départ lieu, heure ; 3 arrivée lieu, heure ; 4 aéronef modèle, immatriculation ; 5 monopilote SE, ME (cochées par un trait, un V ou un Y), puis temps multipilote ; 6 durée totale ; 7 nom du commandant de bord ; 8 décollages jour, nuit, puis atterrissages jour, nuit ; 9 temps de nuit, temps IFR ; 10 fonction CDB, copilote, double, instructeur ; 11 simulateur date, type, durée ; 12 remarques. Si les en-têtes de la page diffèrent, suis ceux de la page.
+Relève chaque ligne de vol, dans l'ordre. Les lignes "Report du total" (A), "Total de la page" (B) et "Total général" (A+B) ne sont pas des vols.
+Réponds uniquement par un objet JSON {"vols":[…],"report":{…}}. Pour chaque vol, n'écris que les clés qui ont une valeur sur la page :
+date "AAAA-MM-JJ" ; dep, arr lieux tels qu'écrits (codes OACI du type "LFHD") ; hd, ha heures "HH:MM" ; ty modèle ; av immatriculation ("F-GABC") ; se, me : true si la case est cochée ; mp, tt, nuit, ifr, cdb, cop, dc (double), inst, sm (durée simulateur) : durées "H:MM" ("0h54" = "0:54", heures décimales converties, 1,5 = "1:30") ; nom ; dj, dn décollages jour et nuit, aj, an atterrissages jour et nuit : entiers ; sd, st date et type de simulateur ; obs remarques telles qu'écrites ; rem nombre de remorquages s'il est indiqué dans les remarques ; doutes : liste des clés dont la lecture est incertaine.
+report : les valeurs de la ligne "Report du total" si elle est remplie (clés tt, mp, nuit, ifr, cdb, cop, dc, inst, au format "HHH:MM"), sinon {}.
+La durée totale peut être bien plus courte que l'écart entre départ et arrivée (plusieurs vols dans la journée) : ne la corrige pas. Aide-toi des recoupements (CDB + copilote + double = durée totale, décollages = atterrissages, dates croissantes) pour choisir entre deux lectures d'un chiffre, et signale-le dans doutes.
+Guillemets de répétition ou traits verticaux signifient "comme la ligne au-dessus" : recopie la valeur. N'invente rien : si une case est illisible, laisse la clé absente et cite-la dans doutes. Ne calcule pas un temps absent. Si l'immatriculation est abrégée, garde-la telle quelle.
+${opt.an?`Année des vols si elle n'est pas écrite : ${opt.an}.`:"Si l'année n'est écrite nulle part, mets date dans doutes."}
+${opt.col?`Précisions du pilote sur son carnet : ${opt.col.slice(0,1500)}`:''}
+${cfg().avions.length?`Avions habituels, pour lever un doute de lecture : ${cfg().avions.map(a=>a.i+' '+a.t).join(', ').slice(0,1500)}`:''}`;
+const jpg=(src,x,y,w,h,max)=>new Promise((ok,ko)=>{const s=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(src,x,y,w,h,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):ko(0),'image/jpeg',.9)});
+function turn(bm,a){ // a : quarts de tour dans le sens horaire
+  const s=Math.min(1,4600/Math.max(bm.width,bm.height)),w=bm.width*s,h=bm.height*s,c=document.createElement('canvas');c.width=Math.round(a%2?h:w);c.height=Math.round(a%2?w:h);
+  const g=c.getContext('2d');g.translate(c.width/2,c.height/2);g.rotate(a*Math.PI/2);g.drawImage(bm,-w/2,-h/2,w,h);return c}
+async function tiles(c){ // chaque image est réduite avant lecture : on envoie donc aussi des agrandissements
+  const W=c.width,H=c.height,o=.54,r=[];
+  for(const [x,y,w,h] of [[0,0,W,H],[0,0,W*o,H*o],[W*(1-o),0,W*o,H*o],[0,H*(1-o),W*o,H*o],[W*(1-o),H*(1-o),W*o,H*o]].slice(0,maxImg>=5?5:1))r.push(await jpg(c,x,y,w,h,1568));return r}
+async function side(bm){ // sens de la page : beaucoup de photos de double page sont prises le carnet couché
+  const j=await ask(`Cette photo montre une page de carnet de vol. Vers quel bord de l'image pointe le haut des lettres imprimées ? Texte lisible normalement : "haut". Texte à l'envers : "bas". Sinon "droite" ou "gauche". Réponds uniquement par {"haut":"…"}.`,[await jpg(bm,0,0,bm.width,bm.height,1200)],undefined,ctl.signal);
+  return({haut:0,gauche:1,bas:2,droite:3})[String(j?.haut).toLowerCase()]??(bm.height>bm.width*1.2?3:0)}
+async function ask(prompt,im,onText,signal){
+  if(sample)return sample.json(prompt,{images:im,onText,signal,modelTier:'default',cache:false});
+  const b64=b=>new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)}),c=[];
+  for(const b of im)c.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:await b64(b)}});c.push({type:'text',text:prompt});
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'content-type':'application/json','x-api-key':key(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:16000,messages:[{role:'user',content:c}]})});
+  if(!r.ok)throw{code:r.status===401?'key':r.status===429?'rate_limited':'upstream_error'};
+  const t=(await r.json()).content.filter(x=>x.type==='text').map(x=>x.text).join('');try{return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch{throw{code:'invalid_json'}}}
+const ERR={not_granted:"La lecture n'a pas été autorisée. Rouvrez l'appli et acceptez l'utilisation de Claude.",rate_limited:"Limite d'utilisation atteinte. Réessayez plus tard.",image_rejected:'Cette photo ne peut pas être lue. Essayez en JPEG.',invalid_json:'La page était trop longue ou illisible. Photographiez une demi-page à la fois.',refused:"La lecture a été refusée pour cette image.",session_expired:'Reconnectez-vous à Claude, puis réessayez.',key:'Clé API refusée. Vérifiez-la dans les réglages.',cancelled:'Lecture arrêtée.'};
+const RK=['tt','mp','nuit','ifr','cdb','cop','dc','inst'];
+async function read(files){
+  files=[...files];if(!files.length||work)return;const L=[];let err='';ctl=new AbortController;
+  for(let i=0;i<files.length;i++){
+    const s=files.length>1?`Photo ${i+1} sur ${files.length} : `:'';work=s+'préparation…';urls.add(url=URL.createObjectURL(files[i]));render();
+    try{let im,bm;try{bm=await createImageBitmap(files[i],{imageOrientation:'from-image'})}catch{throw{code:'image_rejected'}}
+      work=s+'recherche du sens de la page…';wk();let a;try{a=await side(bm)}catch(e){if(e?.code!=='invalid_json')throw e;a=bm.height>bm.width*1.2?3:0}
+      try{const c=turn(bm,a);bm.close();im=await tiles(c);if(a){const p=url;urls.add(url=URL.createObjectURL(im[0]));urls.delete(p);URL.revokeObjectURL(p);const g=main.querySelector('.ph img');if(g)g.src=url}}catch{throw{code:'image_rejected'}}
+      work=s+'lecture en cours, une minute environ…';wk();
+      const j=await ask(PR(),im,({text})=>{const n=(text.match(/"date"/g)||[]).length;work=s+(n?`${n} vol${n>1?'s':''} lu${n>1?'s':''}…`:'lecture en cours…');wk()},ctl.signal);
+      for(const v of Array.isArray(j?.vols)?j.vols:[]){if(!v||typeof v!=='object')continue;const d=norm(v),dt=(Array.isArray(v.doutes)?v.doutes:[]).filter(k=>FL[k]);if(!/^\d{4}-\d\d-\d\d$/.test(d.date||'')){delete d.date;if(!dt.includes('date'))dt.push('date')}
+        const dup=isDup(d);L.push({d,dt,dup,p:url,on:!dup&&!!d.date})}
+      const rp={};for(const k of RK){const m=pDur(j?.report?.[k]);if(m)rp[k]=m}if(!rev?.rp&&Object.keys(rp).length&&!cfg().ant?.tt)rev={rows:[],...rev,rp};
+      if(L.length){rev={...rev,rows:[...(rev?.rows||[]),...L.splice(0)]};saveRev()}else err='Aucun vol reconnu sur cette photo. Cadrez la page bien à plat, sans ombre.';
+    }catch(e){err=ERR[e?.code]||"La lecture n'a pas abouti. Vérifiez le réseau et réessayez.";break}}
+  work=null;if(tab==='photo')render();if(err)toast(err);else if(tab!=='photo')toast('Lecture terminée : vols à vérifier dans le Carnet.')}
+const wk=()=>{const e=$('wk');if(e)e.textContent=work};
+function vPhoto(){
+  const can=sample||key();let h=`<div class="w"><button class="t" style="padding-left:0" data-a="tab" data-v="vols">Retour au carnet</button><h1>Importer par photo</h1>`;
+  if(work)h+=`<p id="wk" aria-live="polite">${esc(work)}</p><progress></progress><p><button class="b" data-a="stop">Arrêter</button></p>`;
+  else if(can)h+=`<p>Photographiez une page de votre carnet papier, bien à plat et nette. Vous vérifiez chaque ligne avant l'ajout.</p><button class="go" data-a="cam"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></span><span>Prendre une photo<small>Double page entière, colonne Remarques comprise</small></span></button><div class="alt"><button class="b" data-a="gal">Choisir dans la galerie</button></div>`;
+  else h+=window.claude?`<p id="nos">Connexion à la lecture de photos…</p>`:`<p>Dans cette version installée, la lecture des photos passe par votre propre clé API Anthropic. Ajoutez-la dans les réglages.</p><button class="b p" data-a="tab" data-v="reg">Ouvrir les réglages</button>`;
+  if(url)h+=`<div class="ph" tabindex="0"><img alt="Page photographiée, à faire défiler" src="${url}"></div>`;
+  if(rev?.rp)h+=`<h2>Report du total lu sur la page</h2><p>${Object.entries(rev.rp).map(([k,v])=>`${FL[k]} <b>${dur(v)}</b>`).join(', ')}</p><p class="soft">À reprendre seulement si vous n'importez pas les pages précédentes, sinon ces heures compteraient deux fois.</p><div class="row"><button class="b p" data-a="rpok">Reprendre ce report</button><button class="t" data-a="rpno">Ignorer</button></div>`;
+  if(rev?.rows.length){const n=rev.rows.filter(r=>r.on).length;h+=`<h2>À vérifier : ${rev.rows.length} ligne${rev.rows.length>1?'s':''}</h2>${rev.rows.map((r,i)=>{const d=r.d,w=[r.dup&&'déjà au carnet',r.dt.length&&'à vérifier : '+r.dt.map(k=>FL[k].toLowerCase()).join(', '),fct(d)&&'CDB, copilote et double ne font pas la durée totale',odd(d)&&`durée totale incohérente avec les horaires (${dur(span(d.hd,d.ha))})`].filter(Boolean).join(' ; ');
+    return `<div class="li"><input type="checkbox" id="rv${i}" data-rv="${i}" aria-label="Ajouter la ligne ${i+1}" ${r.on?'checked':''}><button class="li" style="border:0;padding:0" data-a="rev" data-v="${i}"><span class="x"><b>${fr(d.date)}, ${esc(d.av||'avion ?')}</b><span>${esc(d.dep||'?')} ${esc(d.hd||'')} → ${esc(d.arr||'?')} ${esc(d.ha||'')}</span><span>${['cdb','dc','inst','cop','nuit','ifr'].filter(k=>d[k]).map(k=>FL[k]+' '+dur(d[k])).concat(['dj','dn','aj','an','rem'].filter(k=>d[k]).map(k=>FL[k]+' '+d[k])).join(', ')}</span>${w?`<span class="warn">${esc(w)}</span>`:''}</span><span class="h">${d.tt!=null?dur(d.tt):'–'}</span></button></div>`}).join('')}<div class="act"><button class="b" data-a="revx">Tout écarter</button><button class="b s" data-a="revok" ${n?'':'disabled'}>Ajouter ${n} vol${n>1?'s':''}</button></div>`}
+  return h+`<details><summary>Aider la lecture</summary><label>Année des vols, si elle n'est pas écrite<input id="o-an" data-o="an" inputmode="numeric" placeholder="Ex. 2024" value="${esc(opt.an)}"></label><label style="margin-top:10px">Précisions sur vos colonnes<textarea id="o-col" data-o="col" rows="3" placeholder="Ex. « 4 r » dans les remarques veut dire 4 remorquages">${esc(opt.col)}</textarea></label></details></div>`}
+
+/* ---------- parc et réglages ---------- */
+const ANT=[['tt','Durée totale','dur'],['cdb','CDB','dur'],['cop','Copilote','dur'],['dc','Double commande','dur'],['inst','Instructeur','dur'],['mp','Multipilote','dur'],['nuit','Nuit','dur'],['ifr','IFR','dur'],['aj','Atterrissages jour','int'],['an','Atterrissages nuit','int'],['rem','Remorquages','int']];
+const fleet=(k,l,ph,one)=>{const tr=k==='terrains',has=cfg().terrains.length;return `<h2>${l}</h2>${cfg()[k].map(p=>`<div class="li"><span class="h">${esc(p.i)}</span><span class="x">${esc(p.t)}</span>${!tr&&has?`<select id="s-${esc(p.i)}" data-s="${k}|${esc(p.i)}" style="width:104px;flex:none;padding:8px 6px" aria-label="Terrain de ${esc(p.i)}">${trOpt(p.s,'Tous')}</select>`:''}<button class="t" style="padding-right:0" data-a="rm" data-v="${k}|${esc(p.i)}" aria-label="Retirer ${esc(p.i)}">Retirer</button></div>`).join('')}<label>${one}<textarea id="add-${k}" rows="2" autocapitalize="characters" placeholder="${ph}"></textarea></label><div class="row" style="margin-top:8px"><button class="b" data-a="addf" data-v="${k}">Ajouter</button>${!tr&&has?`<label class="row" style="flex:1;flex-wrap:nowrap;justify-content:flex-end">liés à <select id="addt-${k}" style="width:150px;margin:0">${trOpt(cfg().terrain,'Tous les terrains')}</select></label>`:''}</div>`};
+function vReg(){const c=cfg(),sel=(k,o)=>`<select id="c-${k}" data-c="${k}">${o.map(([v,l])=>`<option value="${v}"${c[k]===v?' selected':''}>${l}</option>`).join('')}</select>`;
+  return `<div class="w"><h1>Parc et réglages</h1><p class="soft" id="sync"></p>${fleet('terrains','Terrains','LFXX Nom du terrain','Ajouter, un terrain par ligne')}<p class="soft">${c.terrains.length?'Liez chaque appareil à un terrain : en remorquage, seuls ceux du terrain choisi sont proposés. « Tous » le propose partout.':'Ajoutez un terrain pour pouvoir y lier vos planeurs et vos avions.'}</p>${fleet('planeurs','Planeurs','F-CABC ASK 21','Ajouter, un appareil par ligne')}${fleet('avions','Avions','F-GABC DR400','Ajouter, un appareil par ligne')}
+<h2>Préférences</h2><div class="g2"><label>Terrain habituel<select id="c-terrain" data-c="terrain">${trOpt(c.terrain,'Aucun')}</select></label><label>Votre nom (CDB)<input id="c-nom" data-c="nom" value="${esc(c.nom||'')}"></label><label>Heures affichées${sel('heure',[['loc','Heure locale'],['utc','UTC']])}</label><label>Temps porté au carnet${sel('temps',[['bloc','Bloc : roulage à coupure'],['mot','Moteur : mise en route à coupure'],['vol','Vol : décollage à atterrissage']])}</label></div>
+<h2>Heures déjà acquises</h2><p class="soft">Totaux de vos anciennes pages non importées. Ils s'ajoutent aux totaux du carnet.</p><div class="g2">${ANT.map(([k,l,t])=>`<label>${l}<input id="n-${k}" data-n="${k}" inputmode="decimal" value="${c.ant?.[k]!=null?t==='dur'?dur(c.ant[k]):c.ant[k]:''}" placeholder="${t==='dur'?'0:00':'0'}"></label>`).join('')}</div>
+<h2>Exporter et sauvegarder</h2><div class="row"><button class="b" data-a="csv" data-v="vols">Carnet (CSV)</button><button class="b" data-a="csv" data-v="lifts">Remorquages (CSV)</button><button class="b" data-a="csv" data-v="evs">Tous les horaires (CSV)</button><button class="b" data-a="bak">Sauvegarde complète</button><button class="b" data-a="res">Restaurer</button></div>
+${window.claude?'':`<h2>Lecture des photos</h2><label>Clé API Anthropic, gardée uniquement sur ce téléphone<input id="c-key" type="password" autocomplete="off" value="${esc(key())}" placeholder="sk-ant-…"></label>`}</div>`}
+let dl=null;
+async function save(name,txt,type){try{
+  if(window.claude){dl??=await claude.use('downloads');if(!dl)return toast("L'export n'est pas disponible ici.");await dl.save({filename:name,data:new Blob([txt],{type})})}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+}catch(e){toast(e?.code==='host_unavailable'||e?.code==='unavailable'?"L'export ne marche pas dans cette vue. Ouvrez l'appli dans Chrome.":'Export annulé.')}}
+const cell=v=>{v=String(v??'');if(/^[=+@\t]|^-./.test(v))v="'"+v;return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const csv=l=>'\ufeff'+l.map(r=>r.map(cell).join(';')).join('\r\n');
+function doCsv(k){const T=all('tow').sort((a,b)=>a.ev[0]?.t-b.ev[0]?.t);let l;
+  if(k==='vols')l=[F.map(f=>f[1]),...sorted().reverse().map(v=>{const r=raw(v);return F.map(f=>r[f[0]]===true?'X':r[f[0]])})];
+  else if(k==='lifts')l=[['Date','Avion','Terrain','N°','Immat planeur','Mise en route','Roulage','Décollage','Largage','Hauteur (m)','Posé','Coupure','Temps remorquage','Temps moteur','Refuel (L)'],...T.flatMap(t=>{let n=0;return cycles(t).flatMap(c=>c.lifts.map((x,i)=>[ymd(x.off||c.start||t.ev[0].t),t.av,t.terrain,x.off?++n:'',x.g==='-'?'Sans planeur':x.g,!i&&c.start?hms(c.start):'',x.tx?hms(x.tx):'',x.off?hr(x.off):'',x.rel?hms(x.rel):'',x.alt,x.land?hr(x.land):'',!i&&c.stop?hms(c.stop):'',x.land?mn(flt(x.off,x.land)):'',!i&&c.start&&c.stop?mx(c):'',i?'':c.l]))})];
+  else l=[['Date','Avion','Terrain','Étape','Heure','Planeur','Hauteur (m)','Litres'],...T.flatMap(t=>t.ev.map(e=>[ymd(e.t),t.av,t.terrain,EV[e.y],hms(e.t),e.g==='-'?'Sans planeur':e.g,e.alt,e.l]))];
+  save({vols:'carnet-de-vol',lifts:'remorquages',evs:'horaires-remorquage'}[k]+'.csv',csv(l),'text/csv')}
+
+/* ---------- actions ---------- */
+let tab=live()?'tow':ls.get('cdv-tab','tow'),tt;
+function toast(m,undo,lb='Annuler'){const e=$('toast');e.innerHTML=`<span>${esc(m)}</span>${undo?`<button class="t">${lb}</button>`:''}`;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?8000:5000);if(undo)e.querySelector('button').onclick=()=>{e.hidden=true;undo()}}
+function render(soft){
+  if(soft){const a=document.activeElement;if(main.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return} // ne pas couper une saisie
+  main.innerHTML=({tow:vTow,vols:vVols,photo:vPhoto,reg:vReg})[tab]();
+  document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===(tab==='photo'?'vols':tab)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));tick();syncTxt()}
+const evOpen=v=>{const [id,i]=v.split('|'),e=items[id].ev[i];open({m:'ev',id,i:+i,r:{y:e.y,h:hms(e.t),g:e.g||'',alt:e.alt||'',l:e.l||''}})};
+const A={
+  tab:v=>{tab=v;ls.set('cdv-tab',v);lim=80;render();main.scrollTop=0},
+  st:v=>stamp(v),av:v=>{$('t-av').value=v;mark('avc',v)},te:v=>{$('t-te').value=v;setTe(v)},others:()=>{others=!others;render()},gl:v=>{$('t-g').value=v==='-'?'':v;setG(v)},
+  addg:()=>{const i=imm($('t-g').value);if(i){const te=live()?.terrain,s=cfg().terrains.some(x=>x.i===te)?te:'';setCfg({planeurs:[...cfg().planeurs,{i,t:'',s}]});render();toast(i+' ajouté au parc'+(s?', lié à '+s:'')+'.')}},
+  fuel:()=>{const l=parseFloat($('t-l').value.replace(',','.'));if(!(l>0)){toast('Indiquez le nombre de litres.');return $('t-l').focus()}stamp('fuel',{l})},
+  back:()=>{ // retire la dernière étape ; plusieurs appuis remontent la séquence
+    const t=live(),e=t?.ev.at(-1);if(!e||Date.now()-lastTap<1200)return;lastTap=Date.now();const ev=t.ev.slice(0,-1);
+    put({...t,ev,g:e.y==='off'?e.g:t.g,del:!ev.length||undefined});render();main.scrollTop=0;
+    toast(`${EV[e.y]} annulé${/^(start|stop)$/.test(e.y)?'e':''}.`,()=>{const c=items[t.id];if(c.ev.length!==ev.length)return toast('Une autre étape a été enregistrée depuis.');put({...c,ev:[...c.ev,e],g:t.g,del:undefined});render()},'Rétablir')},
+  nofuel:()=>stamp('fuel',{l:0}),
+  close:()=>{const t=live();open({m:'close',id:t.id,r:raw(towToVol(t))})},
+  ev:evOpen,evnew:v=>open({m:'ev',id:v,i:null,r:{y:'off',h:hms(items[v].fin?items[v].ev.at(-1).t:Date.now())}}),
+  towinfo:v=>open({m:'info',id:v,r:{av:items[v].av,terrain:items[v].terrain}}),day:v=>open({m:'day',id:v,r:{}}),
+  new:()=>{const c=cfg(),n=new Date;open({m:'vol',r:{date:n.getFullYear()+'-'+p2(n.getMonth()+1)+'-'+p2(n.getDate()),dep:c.terrain,arr:c.terrain,nom:c.nom||'',se:true}})},
+  vol:v=>{const t=items[items[v].tow];t&&!t.del&&t.ev.length?open({m:'day',id:t.id,r:{}}):A.line(v)},line:v=>open({m:'vol',id:v,r:raw(items[v])}),
+  edit:v=>open({m:'edit',id:v,r:{}}),done:()=>items[ed.id].fin?open({m:'day',id:ed.id,r:{}}):close(),more:()=>{lim+=200;$('vl').innerHTML=volList()},
+  fill:v=>{const t=ed.r.tt;if(!t)return $('f-tt').focus();for(const k of['cdb','dc','inst','cop'])$('f-'+k).value=ed.r[k]=k===v?t:''},
+  x:()=>close(),ask:v=>open({m:'ask',id:v,r:{}}),
+  kill:()=>{const o=items[ed.id];put({...o,del:true});close();try{wl?.release()}catch{}render();main.scrollTop=0;toast(o.fin?'Journée supprimée.':'Journée annulée.',()=>{put({...o,del:undefined});render()})},
+  del:()=>{const {m,id,i}=ed,o=items[id];if(m==='ev'){const ev=o.ev.filter((_,j)=>j!==i);back(putTow(o,{...o,ev,del:!ev.length||undefined}))}else{put({...o,del:true});close();render()}toast('Supprimé.',()=>{m==='ev'?putTow(items[id],{...o,del:undefined}):put({...o,del:undefined});if(ed)close();render()})},
+  cam:()=>$('fcam').click(),gal:()=>$('fgal').click(),stop:()=>ctl?.abort(),
+  rev:v=>open({m:'rev',i:+v,p:rev.rows[v].p,dt:rev.rows[v].dt,r:raw(rev.rows[v].d)}),
+  revx:()=>{const o=rev;rev=null;saveRev();render();toast('Lignes écartées.',()=>{rev=o;saveRev();render()})},
+  revok:()=>{const y=rev.rows.filter(r=>r.on),b=y.find(r=>!r.d.date);if(b)return A.rev(rev.rows.indexOf(b));const ids=y.map(r=>put({...r.d,k:'vol',id:nid('v')}).id),o=rev;rev={...rev,rows:rev.rows.filter(r=>!r.on)};if(!rev.rows.length&&!rev.rp)rev=null;saveRev();render();toast(`${ids.length} vol${ids.length>1?'s ajoutés':' ajouté'} au carnet.`,()=>{ids.forEach(i=>put({...items[i],del:true}));rev=o;saveRev();render()})},
+  rpok:()=>{const a=cfg().ant;setCfg({ant:{...a,...rev.rp}});A.rpno();toast('Report ajouté aux totaux.',()=>{setCfg({ant:a});render()})},
+  rpno:()=>{rev=rev.rows.length?{rows:rev.rows}:null;saveRev();render()},
+  addf:k=>{const l=$('add-'+k).value.split(/\n/).map(s=>s.trim()).filter(Boolean).map(s=>{const [i,...t]=s.split(/[\s;,]+/);return{i:imm(i),t:t.join(' ')}});if(!l.length)return;const c=cfg(),n=new Map(c[k].map(p=>[p.i,p])),s=$('addt-'+k)?.value||'';l.forEach(p=>n.set(p.i,{...n.get(p.i),i:p.i,t:p.t||n.get(p.i)?.t||'',...(k==='terrains'?{}:{s})}));const y=main.scrollTop;setCfg({[k]:[...n.values()].sort((a,b)=>a.i.localeCompare(b.i)),...(k==='terrains'&&!c.terrain?{terrain:l[0].i}:{})});render();main.scrollTop=y},
+  rm:v=>{const [k,i]=v.split('|'),c=cfg(),old={planeurs:c.planeurs,avions:c.avions,terrains:c.terrains,terrain:c.terrain},y=main.scrollTop,un=l=>l.map(p=>p.s===i?{...p,s:''}:p);
+    setCfg({[k]:c[k].filter(p=>p.i!==i),...(k==='terrains'?{planeurs:un(c.planeurs),avions:un(c.avions),terrain:c.terrain===i?'':c.terrain}:{})});render();main.scrollTop=y;toast(i+' retiré.',()=>{setCfg(old);render()})},
+  csv:doCsv,bak:()=>save('carnet-de-vol-sauvegarde.json',JSON.stringify({app:'carnet-remorqueur',items:Object.values(items)}),'application/json'),res:()=>$('fjson').click()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
+main.addEventListener('input',e=>{const i=e.target.id,d=e.target.dataset;
+  if(i==='t-te'&&(cfg().terrains.some(x=>x.i===imm(e.target.value))))setTe(imm(e.target.value));if(i==='t-av')mark('avc',imm(e.target.value));
+  if(i==='t-g')setG(imm(e.target.value));
+  if(i==='t-alt'){const t=live(),n=t.ev.length-1;put({...t,ev:t.ev.map((x,j)=>j===n?{...x,alt:e.target.value.trim()}:x)})}
+  if(i==='q'){q=e.target.value;lim=80;$('vl').innerHTML=volList()}
+  if(d.o){opt[d.o]=e.target.value;ls.set('cdv-opt',opt)}
+  if(i==='c-key')ls.set('cdv-key',e.target.value.trim())});
+main.addEventListener('change',e=>{const d=e.target.dataset;
+  if(d.s){const [k,i]=d.s.split('|');setCfg({[k]:cfg()[k].map(p=>p.i===i?{...p,s:e.target.value}:p)})}
+  if(d.c)setCfg({[d.c]:d.c==='terrain'?imm(e.target.value):e.target.value.trim()});
+  if(d.n){const t=ANT.find(a=>a[0]===d.n)[2],v=t==='dur'?pDur(e.target.value):parseInt(e.target.value,10)||null;setCfg({ant:{...cfg().ant,[d.n]:v}});if(v!=null&&t==='dur')e.target.value=dur(v)}
+  if(d.rv){rev.rows[d.rv].on=e.target.checked;saveRev();const n=rev.rows.filter(r=>r.on).length,b=main.querySelector('[data-a=revok]');b.disabled=!n;b.textContent=`Ajouter ${n} vol${n>1?'s':''}`}});
+for(const i of['fcam','fgal'])$(i).onchange=e=>{const f=[...e.target.files];e.target.value='';read(f)};
+$('fjson').onchange=async e=>{const f=e.target.files[0];e.target.value='';try{const j=JSON.parse(await f.text());if(!Array.isArray(j.items))throw 0;const n=j.items.filter(o=>o&&o.id&&(!items[o.id]||o.u>items[o.id].u));merge(n);n.forEach(o=>pend.add(o.id));persist();flush();render();toast(`${n.length} élément(s) restauré(s).`)}catch{toast("Ce fichier n'est pas une sauvegarde du carnet.")}};
+
+/* ---------- démarrage ---------- */
+const start=d=>{if(d?.tab)tab=d.tab;render();if(d?.ed&&(!d.ed.id||items[d.ed.id]))open(d.ed)};
+window.claude?.hot?.snapshot?.(()=>({tab,ed}));
+if(window.claude?.hot?.ready)claude.hot.ready(start);else start(window.claude?.hot?.data);
+wake();connect();
+if(window.claude?.use)claude.use('sample').then(async s=>{const l=s&&await s.limits().catch(()=>null);if(l?.images){sample=s;maxImg=l.images.maxCount||1;if(tab==='photo')render(true)}else{const e=$('nos');if(e)e.textContent="La lecture de photos n'est pas disponible ici. Ouvrez l'appli connecté à votre compte Claude."}});
+}
+</script>
+<script>navigator.serviceWorker?.register('sw.js');navigator.storage?.persist?.()</script>
+</body>
+</html>
